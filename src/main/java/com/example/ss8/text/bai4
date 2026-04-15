@@ -1,0 +1,25 @@
+Phần 1: Phân tích & Đề xuất đa giải pháp
+1. Xác định Input/Output
+Input: Đối tượng DTO chứa 3 trường: username, password, và confirmPassword.
+
+Output: * Hợp lệ: Trả về true, cho phép đi tiếp vào logic đăng ký.
+
+Không hợp lệ: Trả về false kèm thông báo "Mật khẩu xác nhận không khớp".
+
+2. Hai giải pháp kỹ thuật
+Giải pháp 1: Xử lý thủ công (Manual Check)
+
+Thực hiện kiểm tra ngay trong Controller bằng cách lấy dto.getPassword().equals(dto.getConfirmPassword()).
+
+Nếu sai, thủ công thêm lỗi vào BindingResult hoặc ném ra một Exception.
+
+Giải pháp 2: Custom Class-Level Annotation (Khuyên dùng)
+
+Tạo một Annotation (ví dụ: @PasswordMatching) gắn trực tiếp trên đầu Class DTO.
+
+Validator sẽ nhận vào cả object DTO, từ đó có thể truy cập tất cả các trường để so sánh.
+
+
+
+
+=> Chốt giải pháp: Giải pháp 2 (Class-Level Annotation) là lựa chọn tối ưu nhất cho các dự án thực tế.
